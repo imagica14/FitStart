@@ -1,0 +1,684 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Clash+Display:wght@500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0d1f1a;--ink2:#3d5c52;--ink3:#7a9c8e;
+  --leaf:#1a8c5f;--leaf2:#22b87a;--leaf3:#d4f5e5;
+  --sun:#f0a500;--sun2:#fff4d6;
+  --rose:#d94f6e;--rose2:#fde8ed;
+  --sky:#3a7bd5;--sky2:#e5efff;
+  --bg:#f5faf7;--surface:#ffffff;
+  --border:#e2ede8;
+  --r8:8px;--r12:12px;--r20:20px;--r28:28px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink)}
+
+.phone{max-width:390px;margin:0 auto;background:var(--surface);border-radius:40px;overflow:hidden;border:1.5px solid var(--border);position:relative;min-height:780px}
+.screen{display:none;flex-direction:column;min-height:780px;animation:fadeIn .2s ease}
+.screen.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── ONBOARDING ── */
+#s-on{background:var(--ink);color:white;justify-content:flex-end;padding:0 0 40px}
+.on-hero{height:340px;position:relative;overflow:hidden;background:linear-gradient(170deg,#0d3d28 0%,#1a8c5f 60%,#22b87a 100%);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.on-circles{position:absolute;inset:0}
+.on-c{position:absolute;border-radius:50%;opacity:.15}
+.on-c1{width:300px;height:300px;background:var(--leaf2);top:-60px;right:-80px}
+.on-c2{width:180px;height:180px;background:white;bottom:20px;left:-40px}
+.on-c3{width:100px;height:100px;background:var(--sun);bottom:60px;right:40px}
+.on-logo{font-size:72px;position:relative;z-index:1}
+.on-body{padding:28px 28px 0;display:flex;flex-direction:column;gap:20px}
+.on-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:30px;padding:5px 14px;font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.75);width:fit-content}
+.on-h{font-family:'DM Sans',sans-serif;font-size:30px;font-weight:600;line-height:1.2;letter-spacing:-.5px}
+.on-h span{color:var(--leaf2)}
+.on-sub{font-size:14px;color:rgba(255,255,255,.6);line-height:1.7}
+.barriers{display:flex;flex-direction:column;gap:8px}
+.barrier{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:var(--r12);padding:10px 14px;font-size:13px;color:rgba(255,255,255,.8)}
+.barrier-icon{font-size:18px;width:28px;text-align:center}
+.on-actions{display:flex;flex-direction:column;gap:10px}
+.btn-primary{background:var(--leaf2);color:white;border:none;border-radius:50px;padding:15px 24px;font-size:15px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;transition:transform .15s,opacity .15s;letter-spacing:-.2px}
+.btn-primary:hover{opacity:.9;transform:translateY(-1px)}
+.btn-outline{background:transparent;color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.25);border-radius:50px;padding:13px 24px;font-size:14px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer}
+
+/* ── SHARED ── */
+.topbar{padding:20px 20px 16px;display:flex;justify-content:space-between;align-items:flex-start;background:var(--surface);border-bottom:1px solid var(--border)}
+.topbar-title{font-size:22px;font-weight:600;color:var(--ink);letter-spacing:-.3px;line-height:1}
+.topbar-sub{font-size:12px;color:var(--ink3);margin-top:3px;font-weight:400}
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--leaf3);color:var(--leaf);border-radius:30px;padding:4px 10px;font-size:11px;font-weight:600}
+.scroll{flex:1;overflow-y:auto;padding:16px 16px 80px;display:flex;flex-direction:column;gap:14px}
+.scroll::-webkit-scrollbar{width:0}
+.sec-label{font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--ink3);margin-bottom:4px}
+.card{background:var(--surface);border-radius:var(--r20);border:1px solid var(--border);overflow:hidden}
+
+/* ── HOME ── */
+#s-home{background:var(--bg)}
+.streak-hero{margin:0 16px;background:var(--ink);border-radius:var(--r20);padding:20px;color:white;display:flex;justify-content:space-between;align-items:center}
+.streak-num{font-size:42px;font-weight:600;line-height:1;letter-spacing:-1px}
+.streak-lbl{font-size:12px;color:rgba(255,255,255,.6);margin-top:2px}
+.streak-sub{font-size:11px;color:var(--leaf2);margin-top:6px;font-weight:500}
+.streak-icon{font-size:48px}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qc{background:var(--surface);border-radius:var(--r20);padding:16px;border:1px solid var(--border);cursor:pointer;transition:transform .15s,border-color .15s}
+.qc:hover{transform:translateY(-2px);border-color:var(--leaf2)}
+.qc-icon{font-size:28px;margin-bottom:8px}
+.qc-name{font-size:13px;font-weight:600;color:var(--ink);line-height:1.3}
+.qc-meta{font-size:11px;color:var(--ink3);margin-top:4px}
+.qc-pill{display:inline-block;font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;margin-top:7px;background:var(--leaf3);color:var(--leaf)}
+.mood-strip{background:var(--surface);border-radius:var(--r20);border:1px solid var(--border);padding:16px}
+.mood-btns{display:flex;justify-content:space-around;margin-top:12px}
+.mb{font-size:24px;cursor:pointer;padding:8px 10px;border-radius:var(--r12);border:none;background:transparent;transition:background .2s,transform .15s}
+.mb:hover{background:var(--leaf3);transform:scale(1.2)}
+.mb.sel{background:var(--leaf3);transform:scale(1.15)}
+.challenge-card{background:var(--sun2);border:1px solid #f5d485;border-radius:var(--r20);padding:16px;display:flex;gap:12px;align-items:center}
+.ch-text h3{font-size:14px;font-weight:600;color:#7a4800}
+.ch-text p{font-size:12px;color:#a06010;margin-top:2px}
+.ch-bar{height:7px;background:#f5d485;border-radius:10px;overflow:hidden;margin-top:8px}
+.ch-fill{height:100%;background:var(--sun);border-radius:10px;width:62%}
+.ch-pct{font-size:11px;color:#a06010;font-weight:600;margin-top:4px}
+
+/* ── WORKOUTS ── */
+#s-workout{background:var(--bg)}
+.level-bar{display:flex;gap:6px;padding:12px 16px;background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto}
+.level-bar::-webkit-scrollbar{height:0}
+.ltab{flex-shrink:0;padding:7px 16px;border-radius:30px;font-size:12px;font-weight:600;font-family:'DM Sans',sans-serif;border:1.5px solid var(--border);background:var(--surface);color:var(--ink3);cursor:pointer;transition:all .2s}
+.ltab.sel{background:var(--ink);color:white;border-color:var(--ink)}
+.ex-card{background:var(--surface);border-radius:var(--r20);border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:border-color .2s}
+.ex-card:hover{border-color:var(--leaf2)}
+.ex-card.open .ex-detail{display:flex}
+.ex-card.open .ex-chevron{transform:rotate(180deg)}
+.ex-top{display:flex;align-items:center;gap:14px;padding:16px}
+.ex-ico{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.ex-ico.green{background:var(--leaf3)}
+.ex-ico.amber{background:var(--sun2)}
+.ex-ico.rose{background:var(--rose2)}
+.ex-info h3{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.ex-info p{font-size:12px;color:var(--ink3);margin-top:2px}
+.ex-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.etag{font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;border:1px solid var(--border);color:var(--ink3)}
+.ex-chevron{margin-left:auto;font-size:16px;color:var(--ink3);transition:transform .25s;flex-shrink:0}
+.ex-detail{display:none;flex-direction:column;border-top:1px solid var(--border)}
+.detail-header{padding:14px 16px 10px;display:flex;align-items:center;gap:8px}
+.detail-header span{font-size:12px;font-weight:600;color:var(--leaf);background:var(--leaf3);padding:3px 10px;border-radius:20px}
+.steps{display:flex;flex-direction:column}
+.step{display:flex;gap:12px;padding:10px 16px;border-top:1px solid var(--border)}
+.step-num{width:26px;height:26px;border-radius:50%;background:var(--ink);color:white;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-body h4{font-size:13px;font-weight:600;color:var(--ink)}
+.step-body p{font-size:12px;color:var(--ink3);margin-top:2px;line-height:1.6}
+.step-body .reps{font-size:11px;font-weight:600;color:var(--leaf);background:var(--leaf3);padding:2px 8px;border-radius:10px;display:inline-block;margin-top:5px}
+.ex-footer{padding:12px 16px;border-top:1px solid var(--border);display:flex;justify-content:flex-end}
+.start-btn{background:var(--leaf);color:white;border:none;border-radius:30px;padding:9px 20px;font-size:13px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer}
+.safe-note{background:var(--sky2);border-radius:var(--r12);padding:12px 14px;font-size:12px;color:#1a3a6e;font-weight:500;display:flex;gap:8px;align-items:flex-start}
+
+/* ── COMMUNITY ── */
+#s-community{background:var(--bg)}
+.room-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.room{background:var(--surface);border-radius:var(--r12);padding:14px 12px;border:1px solid var(--border);text-align:center;cursor:pointer;transition:border-color .2s}
+.room:hover{border-color:var(--leaf2)}
+.room-ico{font-size:22px;margin-bottom:5px}
+.room-name{font-size:12px;font-weight:600;color:var(--ink)}
+.room-cnt{font-size:11px;color:var(--ink3);margin-top:2px}
+.anon-bar{background:var(--sky2);border-radius:var(--r12);padding:10px 14px;font-size:12px;color:#1a3a6e;font-weight:500;display:flex;align-items:center;gap:8px}
+.post{background:var(--surface);border-radius:var(--r20);border:1px solid var(--border);padding:16px}
+.post-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.pav{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;color:white;flex-shrink:0}
+.pav.g{background:var(--leaf)}
+.pav.b{background:var(--sky)}
+.pav.o{background:var(--sun);color:#7a4800}
+.post-name{font-size:13px;font-weight:600;color:var(--ink)}
+.post-when{font-size:11px;color:var(--ink3)}
+.post-badge{margin-left:auto;font-size:10px;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--leaf3);color:var(--leaf)}
+.post-text{font-size:13px;line-height:1.7;color:var(--ink2)}
+.post-acts{display:flex;gap:16px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)}
+.pact{font-size:12px;color:var(--ink3);font-weight:500;cursor:pointer;display:flex;align-items:center;gap:4px}
+.pact:hover{color:var(--leaf)}
+
+/* ── PROGRESS ── */
+#s-progress{background:var(--bg)}
+.week-wrap{background:var(--surface);border-radius:var(--r20);border:1px solid var(--border);padding:16px}
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
+.dd{aspect-ratio:1;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:9px;font-weight:600}
+.dd.done{background:var(--leaf);color:white}
+.dd.today{background:var(--ink);color:white;outline:2px solid var(--leaf2);outline-offset:1px}
+.dd.miss{background:var(--bg);color:var(--ink3)}
+.dd .dl{font-size:8px;opacity:.7}
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sc{background:var(--surface);border-radius:var(--r20);border:1px solid var(--border);padding:16px;text-align:center}
+.sc-val{font-size:30px;font-weight:600;letter-spacing:-1px;line-height:1}
+.sc-lbl{font-size:11px;color:var(--ink3);margin-top:4px;font-weight:500}
+.pb-wrap{background:var(--surface);border-radius:var(--r20);border:1px solid var(--border);padding:16px}
+.pb-top{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--ink3);margin-bottom:8px}
+.pb{height:9px;background:var(--bg);border-radius:10px;overflow:hidden}
+.pb-fill{height:100%;background:var(--leaf2);border-radius:10px;transition:width .4s ease}
+.pb-note{font-size:11px;color:var(--ink3);margin-top:6px}
+.badge-shelf{display:flex;gap:12px;flex-wrap:wrap}
+.ebadge{text-align:center}
+.ebadge .bi{font-size:28px}
+.ebadge .bn{font-size:10px;font-weight:600;color:var(--ink3);margin-top:2px}
+.ebadge.locked{opacity:.3}
+.insight{background:linear-gradient(120deg,var(--leaf3),#e8fff5);border:1px solid #b2e8d0;border-radius:var(--r20);padding:16px;font-size:13px;color:#0d5c3a;line-height:1.6}
+
+/* ── BOTTOM NAV ── */
+.bnav{position:absolute;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);display:flex;padding-bottom:10px}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;padding:10px 4px 4px;cursor:pointer;border:none;background:transparent;font-family:'DM Sans',sans-serif;gap:3px;border-radius:0}
+.nb-ico{font-size:20px}
+.nb-lbl{font-size:10px;font-weight:600;color:var(--ink3)}
+.nb.active .nb-lbl{color:var(--leaf)}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;color:white;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;margin-bottom:10px}
+</style>
+
+<h2 class="sr-only">FitStart — NorthCap University fitness app prototype with four interactive screens: home, workouts, community, and progress.</h2>
+
+<div class="phone">
+
+<!-- ═══ ONBOARDING ═══ -->
+<div class="screen active" id="s-on">
+  <div class="on-hero">
+    <div class="on-circles"><div class="on-c on-c1"></div><div class="on-c on-c2"></div><div class="on-c on-c3"></div></div>
+    <div class="on-logo">🌿</div>
+  </div>
+  <div class="on-body">
+    <div class="on-tag">🏛 NorthCap University · FitStart</div>
+    <h1 class="on-h">Move a little.<br><span>Feel a lot better.</span></h1>
+    <p class="on-sub">A judgment-free fitness space built for students, faculty and staff — no experience, no equipment, no pressure required.</p>
+    <div class="barriers">
+      <div class="barrier"><span class="barrier-icon">😰</span><span>Feeling judged? Posts can be anonymous.</span></div>
+      <div class="barrier"><span class="barrier-icon">⏱</span><span>No time? Start with 5 minutes.</span></div>
+      <div class="barrier"><span class="barrier-icon">❓</span><span>No idea where to begin? We guide every step.</span></div>
+    </div>
+    <div class="on-actions">
+      <button class="btn-primary" onclick="goTo('s-home');setNav('home')">Begin your journey →</button>
+      <button class="btn-outline" onclick="goTo('s-home');setNav('home')">Sign in to existing account</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ HOME ═══ -->
+<div class="screen" id="s-home">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title">Good morning ☀️</div>
+      <div class="topbar-sub">NorthCap University · FitStart</div>
+    </div>
+    <div class="chip">Day 1</div>
+  </div>
+  <div class="scroll">
+    <div class="streak-hero">
+      <div>
+        <div class="streak-num">0</div>
+        <div class="streak-lbl">Day streak</div>
+        <div class="streak-sub">Complete your first workout to start!</div>
+      </div>
+      <div class="streak-icon">🔥</div>
+    </div>
+    <div>
+      <div class="sec-label">Today's picks for you</div>
+      <div class="quick-grid">
+        <div class="qc" onclick="goTo('s-workout');setNav('workout');selectLevel('Beginner')">
+          <div class="qc-icon">🧘</div>
+          <div class="qc-name">Morning Stretch</div>
+          <div class="qc-meta">5 min · No equipment</div>
+          <div class="qc-pill">Easiest start</div>
+        </div>
+        <div class="qc" onclick="goTo('s-workout');setNav('workout');selectLevel('Beginner')">
+          <div class="qc-icon">🚶</div>
+          <div class="qc-name">Campus Walk</div>
+          <div class="qc-meta">10 min · Outdoors</div>
+          <div class="qc-pill">Most popular</div>
+        </div>
+        <div class="qc" onclick="goTo('s-workout');setNav('workout');selectLevel('Beginner')">
+          <div class="qc-icon">🪑</div>
+          <div class="qc-name">Desk Exercises</div>
+          <div class="qc-meta">7 min · At your desk</div>
+          <div class="qc-pill">Between classes</div>
+        </div>
+        <div class="qc" onclick="goTo('s-workout');setNav('workout');selectLevel('Intermediate')">
+          <div class="qc-icon">💪</div>
+          <div class="qc-name">Core Builder</div>
+          <div class="qc-meta">15 min · Intermediate</div>
+          <div class="qc-pill">Level up</div>
+        </div>
+      </div>
+    </div>
+    <div class="challenge-card">
+      <div style="font-size:32px">🏅</div>
+      <div class="ch-text" style="flex:1">
+        <h3>Weekly campus step challenge</h3>
+        <p>Walk 5,000 steps around NCU today</p>
+        <div class="ch-bar"><div class="ch-fill"></div></div>
+        <div class="ch-pct">0 / 5,000 steps · just started!</div>
+      </div>
+    </div>
+    <div class="mood-strip">
+      <div class="sec-label" style="margin-bottom:0">How are you feeling right now?</div>
+      <div style="font-size:12px;color:var(--ink3);margin-top:2px">We'll tailor today's plan to your energy</div>
+      <div class="mood-btns">
+        <button class="mb" onclick="pickMood(this,'Resting — light stretching for you')">😴</button>
+        <button class="mb" onclick="pickMood(this,'Low energy — breathing exercises')">😐</button>
+        <button class="mb" onclick="pickMood(this,'Feeling okay — desk routine')">🙂</button>
+        <button class="mb" onclick="pickMood(this,'Good energy — try a walk!')">😄</button>
+        <button class="mb" onclick="pickMood(this,'Pumped — try intermediate today!')">💪</button>
+      </div>
+      <div id="mood-msg" style="font-size:12px;color:var(--leaf);font-weight:600;text-align:center;min-height:16px;margin-top:6px"></div>
+    </div>
+  </div>
+  <div class="bnav">
+    <button class="nb active" id="nb-home" onclick="goTo('s-home');setNav('home')"><span class="nb-ico">🏠</span><span class="nb-lbl">Home</span></button>
+    <button class="nb" id="nb-workout" onclick="goTo('s-workout');setNav('workout')"><span class="nb-ico">🏋️</span><span class="nb-lbl">Workouts</span></button>
+    <button class="nb" id="nb-community" onclick="goTo('s-community');setNav('community')"><span class="nb-ico">👥</span><span class="nb-lbl">Community</span></button>
+    <button class="nb" id="nb-progress" onclick="goTo('s-progress');setNav('progress')"><span class="nb-ico">📈</span><span class="nb-lbl">Progress</span></button>
+  </div>
+</div>
+
+<!-- ═══ WORKOUTS ═══ -->
+<div class="screen" id="s-workout">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title">Guided Workouts</div>
+      <div class="topbar-sub">Tap any workout to see full routine</div>
+    </div>
+  </div>
+  <div class="level-bar">
+    <button class="ltab sel" id="lt-b" onclick="selectLevel('Beginner')">🌱 Beginner</button>
+    <button class="ltab" id="lt-i" onclick="selectLevel('Intermediate')">🌿 Intermediate</button>
+    <button class="ltab" id="lt-a" onclick="selectLevel('Active')">🔥 Active</button>
+  </div>
+  <div class="scroll" id="ex-scroll">
+    <div class="safe-note">🛡 All routines are beginner-designed. Move at your own pace — rest whenever needed, zero judgment.</div>
+
+    <!-- BEGINNER GROUP -->
+    <div class="ex-group" data-level="Beginner">
+      <div class="ex-card" onclick="toggle(this)">
+        <div class="ex-top">
+          <div class="ex-ico green">🧘</div>
+          <div class="ex-info">
+            <h3>Full-body morning stretch</h3>
+            <p>Wake your body before the day begins</p>
+            <div class="ex-tags"><span class="etag">5 min</span><span class="etag">No equipment</span><span class="etag">Anywhere</span></div>
+          </div>
+          <span class="ex-chevron">▾</span>
+        </div>
+        <div class="ex-detail">
+          <div class="detail-header"><span>5 min · Beginner</span></div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><div class="step-body"><h4>Neck rolls</h4><p>Gently drop your chin to your chest and roll your head slowly in a full circle, 3 times each side.</p><span class="reps">30 sec each side</span></div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-body"><h4>Shoulder shrugs & rolls</h4><p>Lift your shoulders up to your ears, hold for 2 seconds, then roll them back and release. Breathe deeply throughout.</p><span class="reps">10 reps</span></div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-body"><h4>Standing side stretch</h4><p>Stand with feet hip-width apart. Raise your right arm over your head and lean gently to the left, feeling the stretch along your right side. Hold, then switch.</p><span class="reps">20 sec each side</span></div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-body"><h4>Forward fold</h4><p>Stand tall, take a breath in, then slowly bend forward letting your arms and head hang. Bend your knees slightly if needed. Feel the gentle stretch in your hamstrings and lower back.</p><span class="reps">30 sec</span></div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-body"><h4>Cat-cow on the floor</h4><p>On all fours, arch your back up toward the ceiling (cat) then drop your belly toward the floor (cow). Move slowly and breathe in sync with the movement.</p><span class="reps">8 slow reps</span></div></div>
+          </div>
+          <div class="ex-footer"><button class="start-btn">▶ Start workout</button></div>
+        </div>
+      </div>
+
+      <div class="ex-card" onclick="toggle(this)">
+        <div class="ex-top">
+          <div class="ex-ico green">🪑</div>
+          <div class="ex-info">
+            <h3>Desk exercises (seated)</h3>
+            <p>Perfect for study breaks between classes</p>
+            <div class="ex-tags"><span class="etag">7 min</span><span class="etag">Chair only</span><span class="etag">Silently</span></div>
+          </div>
+          <span class="ex-chevron">▾</span>
+        </div>
+        <div class="ex-detail">
+          <div class="detail-header"><span>7 min · Beginner</span></div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><div class="step-body"><h4>Seated spinal twist</h4><p>Sit upright. Place your right hand on your left knee and gently twist your torso to the left, looking over your left shoulder. Breathe and hold, then switch sides.</p><span class="reps">20 sec each side</span></div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-body"><h4>Seated leg raises</h4><p>Sit at the edge of your chair. Straighten one leg and hold it parallel to the floor for 3 seconds, then lower slowly. Alternate legs. Engages your core and legs without standing.</p><span class="reps">10 reps each leg</span></div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-body"><h4>Wrist & finger stretches</h4><p>Extend one arm forward, palm facing up. Use your other hand to gently pull your fingers back toward you. Hold, then switch. Essential for heavy laptop users.</p><span class="reps">20 sec each hand</span></div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-body"><h4>Seated chair dips</h4><p>Place your hands on the edge of the chair beside your hips. Slide forward slightly, then lower yourself a few inches by bending your elbows. Push back up. Use a sturdy, non-rolling chair.</p><span class="reps">8 reps</span></div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-body"><h4>Deep belly breathing</h4><p>Sit tall, close your eyes. Breathe in slowly for 4 counts, hold for 2, breathe out for 6 counts. This resets focus and reduces cortisol.</p><span class="reps">5 full breath cycles</span></div></div>
+          </div>
+          <div class="ex-footer"><button class="start-btn">▶ Start workout</button></div>
+        </div>
+      </div>
+
+      <div class="ex-card" onclick="toggle(this)">
+        <div class="ex-top">
+          <div class="ex-ico green">🌬</div>
+          <div class="ex-info">
+            <h3>Box breathing for calm</h3>
+            <p>Reduce exam anxiety in 5 minutes flat</p>
+            <div class="ex-tags"><span class="etag">5 min</span><span class="etag">Anywhere</span><span class="etag">Eyes closed</span></div>
+          </div>
+          <span class="ex-chevron">▾</span>
+        </div>
+        <div class="ex-detail">
+          <div class="detail-header"><span>5 min · Beginner</span></div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><div class="step-body"><h4>Find a comfortable position</h4><p>Sit or lie down. Close your eyes. Let your shoulders drop away from your ears. Rest your hands loosely in your lap or at your sides.</p><span class="reps">30 sec to settle</span></div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-body"><h4>Inhale for 4 counts</h4><p>Breathe in slowly through your nose. Count 1… 2… 3… 4. Feel your chest and belly expand gently. Don't rush — this pace is the whole technique.</p><span class="reps">Repeat 6 times</span></div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-body"><h4>Hold for 4 counts</h4><p>Hold your breath comfortably — no strain. Count 1… 2… 3… 4. Your nervous system is slowing down during this pause.</p><span class="reps">Repeat 6 times</span></div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-body"><h4>Exhale for 4 counts</h4><p>Breathe out slowly through your mouth or nose. Count 1… 2… 3… 4. Let tension leave with each exhale.</p><span class="reps">Repeat 6 times</span></div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-body"><h4>Hold empty for 4 counts</h4><p>Hold with lungs empty for 4 counts, then start the cycle again. After 4–6 full cycles, open your eyes slowly. Notice the calm.</p><span class="reps">4–6 full cycles total</span></div></div>
+          </div>
+          <div class="ex-footer"><button class="start-btn">▶ Start workout</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERMEDIATE GROUP -->
+    <div class="ex-group" data-level="Intermediate" style="display:none;flex-direction:column;gap:14px">
+      <div class="ex-card" onclick="toggle(this)">
+        <div class="ex-top">
+          <div class="ex-ico amber">🔥</div>
+          <div class="ex-info">
+            <h3>Core builder circuit</h3>
+            <p>Strengthen your midsection with no gym</p>
+            <div class="ex-tags"><span class="etag">15 min</span><span class="etag">Floor space</span><span class="etag">Mat helpful</span></div>
+          </div>
+          <span class="ex-chevron">▾</span>
+        </div>
+        <div class="ex-detail">
+          <div class="detail-header"><span>15 min · Intermediate</span></div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><div class="step-body"><h4>Dead bug</h4><p>Lie on your back. Raise arms straight up, knees bent at 90°. Slowly lower your right arm behind your head while extending your left leg, keeping your lower back pressed to the floor. Return and alternate.</p><span class="reps">10 reps each side × 2 sets</span></div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-body"><h4>Plank hold</h4><p>Forearms on the floor, body in a straight line from head to heels. Squeeze your glutes and brace your core. Avoid letting your hips sag or rise. Breathe steadily.</p><span class="reps">20 sec hold × 3 sets, 15 sec rest</span></div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-body"><h4>Bicycle crunches</h4><p>Lie on your back, hands behind your head lightly. Bring your right elbow toward your left knee while extending your right leg, then switch in a fluid pedalling motion. Don't pull your neck.</p><span class="reps">12 reps each side × 2 sets</span></div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-body"><h4>Glute bridge</h4><p>Lie on your back, knees bent, feet flat on the floor hip-width apart. Press through your heels, lift your hips until your body forms a straight line from knees to shoulders. Squeeze at the top for 1 second, then lower slowly.</p><span class="reps">15 reps × 3 sets</span></div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-body"><h4>Bird-dog</h4><p>On all fours, extend your right arm and left leg simultaneously, keeping your hips level and core tight. Hold 2 seconds at full extension, return, and switch sides. This builds balance and lumbar stability.</p><span class="reps">10 reps each side × 2 sets</span></div></div>
+          </div>
+          <div class="ex-footer"><button class="start-btn">▶ Start workout</button></div>
+        </div>
+      </div>
+
+      <div class="ex-card" onclick="toggle(this)">
+        <div class="ex-top">
+          <div class="ex-ico amber">🦵</div>
+          <div class="ex-info">
+            <h3>Lower body strength</h3>
+            <p>Build strong legs without any weights</p>
+            <div class="ex-tags"><span class="etag">18 min</span><span class="etag">No equipment</span><span class="etag">Any floor</span></div>
+          </div>
+          <span class="ex-chevron">▾</span>
+        </div>
+        <div class="ex-detail">
+          <div class="detail-header"><span>18 min · Intermediate</span></div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><div class="step-body"><h4>Bodyweight squats</h4><p>Feet shoulder-width apart, toes slightly out. Lower as if sitting into a chair, keeping chest up and knees tracking over toes. Drive through your heels to stand. Do not let knees cave inward.</p><span class="reps">15 reps × 3 sets, 45 sec rest</span></div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-body"><h4>Reverse lunges</h4><p>Stand tall. Step one foot back and lower your back knee toward the floor (stop just before touching). Keep your front shin vertical. Push through the front heel to return upright. Builds balance and stability.</p><span class="reps">10 reps each leg × 3 sets</span></div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-body"><h4>Wall sit</h4><p>Stand with your back against a wall, slide down until your thighs are parallel to the floor and knees at 90°. Arms resting on thighs or straight out. Breathe steadily and hold.</p><span class="reps">30 sec hold × 3 sets</span></div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-body"><h4>Calf raises</h4><p>Stand with feet hip-width apart near a wall for balance. Rise onto your toes as high as possible, hold for 1 second at the top, then slowly lower. The slow descent is where strength is built.</p><span class="reps">20 reps × 3 sets</span></div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-body"><h4>Lying hamstring stretch (cooldown)</h4><p>Lie on your back, loop a belt or scarf around one foot and gently pull your straight leg toward you. Hold without bouncing. This counters the tightness from all the squatting.</p><span class="reps">40 sec each leg</span></div></div>
+          </div>
+          <div class="ex-footer"><button class="start-btn">▶ Start workout</button></div>
+        </div>
+      </div>
+
+      <div class="ex-card" onclick="toggle(this)">
+        <div class="ex-top">
+          <div class="ex-ico amber">🏃</div>
+          <div class="ex-info">
+            <h3>Low-impact cardio flow</h3>
+            <p>Elevate your heart rate, no jumping needed</p>
+            <div class="ex-tags"><span class="etag">20 min</span><span class="etag">Small space</span><span class="etag">Quiet</span></div>
+          </div>
+          <span class="ex-chevron">▾</span>
+        </div>
+        <div class="ex-detail">
+          <div class="detail-header"><span>20 min · Intermediate</span></div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><div class="step-body"><h4>March in place (warm-up)</h4><p>Lift your knees high with each step, swinging opposite arms. Start slow and gradually increase your pace over 2 minutes. Gets blood flowing without impact on joints.</p><span class="reps">2 min continuous</span></div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-body"><h4>Step-touch side to side</h4><p>Step your right foot out, bring your left to meet it, then step left and bring right to meet it. Add arm sweeps for extra engagement. This is the backbone of low-impact cardio.</p><span class="reps">3 min continuous</span></div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-body"><h4>Standing oblique crunch</h4><p>Stand with hands behind head, elbows wide. Lift your right knee toward your right elbow, crunching sideways. Alternate rhythmically. Engages your core while keeping heart rate up.</p><span class="reps">2 min continuous</span></div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-body"><h4>Slow mountain climbers</h4><p>In a push-up position, slowly bring one knee toward your chest, then return and switch. Unlike fast mountain climbers, this slow version builds core strength without cardio overload.</p><span class="reps">90 sec, rest 30 sec, repeat once</span></div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-body"><h4>Cooldown walk & stretch</h4><p>Walk slowly around your room for 2 minutes, then do a standing quad stretch (hold your ankle behind you) and a chest opener (clasp hands behind your back and open your chest).</p><span class="reps">3–4 min total</span></div></div>
+          </div>
+          <div class="ex-footer"><button class="start-btn">▶ Start workout</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIVE GROUP -->
+    <div class="ex-group" data-level="Active" style="display:none;flex-direction:column;gap:14px">
+      <div class="ex-card" onclick="toggle(this)">
+        <div class="ex-top">
+          <div class="ex-ico rose">⚡</div>
+          <div class="ex-info">
+            <h3>HIIT bodyweight blast</h3>
+            <p>High intensity intervals — no gear needed</p>
+            <div class="ex-tags"><span class="etag">25 min</span><span class="etag">Space to move</span><span class="etag">Intense</span></div>
+          </div>
+          <span class="ex-chevron">▾</span>
+        </div>
+        <div class="ex-detail">
+          <div class="detail-header"><span>25 min · Active · 40 sec on / 20 sec rest</span></div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><div class="step-body"><h4>Jump squats</h4><p>Lower into a squat then explode upward, reaching your arms overhead. Land softly, immediately lowering back into the squat. Keep your chest tall throughout. This is your primary power movement.</p><span class="reps">40 sec work / 20 sec rest × 3 rounds</span></div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-body"><h4>Push-up to T-rotation</h4><p>Perform a push-up, then at the top, rotate your body to one side, extending the top arm toward the ceiling (like a sideways T). Return and repeat, alternating sides. Combines push strength and thoracic mobility.</p><span class="reps">40 sec work / 20 sec rest × 3 rounds</span></div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-body"><h4>Burpee (no-jump option available)</h4><p>From standing, drop hands to the floor, step or jump feet back to plank, do a push-up, step or jump feet forward, then stand. For lower impact, step in and out instead of jumping. Full-body movement.</p><span class="reps">40 sec work / 20 sec rest × 3 rounds</span></div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-body"><h4>Speed skaters</h4><p>Leap sideways onto your right foot, swinging your left leg behind and your left arm across your body like a speed skater. Bound back to the left. Builds lateral power and coordination.</p><span class="reps">40 sec work / 20 sec rest × 3 rounds</span></div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-body"><h4>Cooldown: foam roll or self-massage</h4><p>Spend 4 minutes rolling out your quads and hamstrings (use a water bottle if you don't have a foam roller), then finish with a pigeon pose stretch for your hips — 45 seconds each side.</p><span class="reps">4 min cooldown</span></div></div>
+          </div>
+          <div class="ex-footer"><button class="start-btn">▶ Start workout</button></div>
+        </div>
+      </div>
+
+      <div class="ex-card" onclick="toggle(this)">
+        <div class="ex-top">
+          <div class="ex-ico rose">🧗</div>
+          <div class="ex-info">
+            <h3>Upper body push & pull</h3>
+            <p>Chest, shoulders and back — no weights</p>
+            <div class="ex-tags"><span class="etag">22 min</span><span class="etag">Floor + chair</span><span class="etag">Advanced</span></div>
+          </div>
+          <span class="ex-chevron">▾</span>
+        </div>
+        <div class="ex-detail">
+          <div class="detail-header"><span>22 min · Active</span></div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><div class="step-body"><h4>Wide push-ups</h4><p>Place hands wider than shoulder-width. Lower your chest to the floor with control, elbows flaring out at 45°. This targets your chest more than a standard push-up. Fully extend arms at the top.</p><span class="reps">12 reps × 4 sets, 45 sec rest</span></div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-body"><h4>Diamond push-ups</h4><p>Bring your hands close together under your chest, forming a diamond shape with your thumbs and forefingers. Push up and lower slowly. This is a tricep-dominant variation that challenges your inner chest.</p><span class="reps">8 reps × 3 sets</span></div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-body"><h4>Pike push-ups</h4><p>Start in a downward dog position (hips high, body in inverted V). Bend your elbows to lower the top of your head toward the floor between your hands. Press back up. This directly trains your shoulders like an overhead press.</p><span class="reps">10 reps × 3 sets</span></div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-body"><h4>Inverted rows (using a table)</h4><p>Lie under a sturdy table, grip the edge, and pull your chest up to the table, keeping your body in a straight plank. This mimics a row and trains your lats and biceps — one of the few back exercises possible without equipment.</p><span class="reps">10 reps × 3 sets</span></div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-body"><h4>Shoulder tap plank</h4><p>In a high plank (on palms), lift your right hand and tap your left shoulder without letting your hips rotate. Replace and repeat on the other side. Anti-rotation is the key challenge here — brace your core hard.</p><span class="reps">12 taps each side × 2 sets</span></div></div>
+          </div>
+          <div class="ex-footer"><button class="start-btn">▶ Start workout</button></div>
+        </div>
+      </div>
+
+      <div class="ex-card" onclick="toggle(this)">
+        <div class="ex-top">
+          <div class="ex-ico rose">🧠</div>
+          <div class="ex-info">
+            <h3>Yoga flow for strength</h3>
+            <p>A demanding yoga sequence that builds real power</p>
+            <div class="ex-tags"><span class="etag">30 min</span><span class="etag">Mat needed</span><span class="etag">Floor</span></div>
+          </div>
+          <span class="ex-chevron">▾</span>
+        </div>
+        <div class="ex-detail">
+          <div class="detail-header"><span>30 min · Active</span></div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><div class="step-body"><h4>Sun salutation A (3 rounds)</h4><p>Mountain pose → Forward fold → Half-lift → Plank → Chaturanga → Upward dog → Downward dog → step forward → Forward fold → Mountain. Move one breath per movement. This is the foundation of all yoga.</p><span class="reps">3 full rounds at your own pace</span></div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-body"><h4>Warrior I + Warrior II sequence</h4><p>From downward dog, step your right foot forward. Rise into Warrior I (hips square, arms overhead). Open into Warrior II (hips wide, arms extended laterally). Hold each pose 5 breaths, then switch sides.</p><span class="reps">5 breaths each pose × both sides</span></div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-body"><h4>Chair pose (Utkatasana)</h4><p>From standing, raise your arms and bend your knees as if sitting in an invisible chair. Keep your weight in your heels, chest tall, and core engaged. This is deceptively intense for your thighs and glutes.</p><span class="reps">Hold 45 sec × 3 sets</span></div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-body"><h4>Boat pose (Navasana)</h4><p>Sit on the floor, lean back slightly, lift your feet off the ground so your body forms a V-shape. Arms extended forward parallel to the floor. A deep core challenge — bend your knees to make it easier.</p><span class="reps">Hold 30 sec × 3 sets</span></div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-body"><h4>Savasana (final rest)</h4><p>Lie flat on your back, arms at your sides, palms facing up. Close your eyes and consciously release every muscle — feet, legs, belly, chest, face. This is not optional — it's when your nervous system integrates the session.</p><span class="reps">5 min minimum</span></div></div>
+          </div>
+          <div class="ex-footer"><button class="start-btn">▶ Start workout</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bnav">
+    <button class="nb" id="nb2-home" onclick="goTo('s-home');setNav('home')"><span class="nb-ico">🏠</span><span class="nb-lbl">Home</span></button>
+    <button class="nb active" id="nb2-workout" onclick="goTo('s-workout');setNav('workout')"><span class="nb-ico">🏋️</span><span class="nb-lbl">Workouts</span></button>
+    <button class="nb" id="nb2-community" onclick="goTo('s-community');setNav('community')"><span class="nb-ico">👥</span><span class="nb-lbl">Community</span></button>
+    <button class="nb" id="nb2-progress" onclick="goTo('s-progress');setNav('progress')"><span class="nb-ico">📈</span><span class="nb-lbl">Progress</span></button>
+  </div>
+</div>
+
+<!-- ═══ COMMUNITY ═══ -->
+<div class="screen" id="s-community">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title">Community</div>
+      <div class="topbar-sub">Judgment-free · Anonymous posting available</div>
+    </div>
+  </div>
+  <div class="scroll">
+    <div class="anon-bar">🔒 You can share anonymously — your name is never required.</div>
+    <div>
+      <div class="sec-label">Support rooms</div>
+      <div class="room-row">
+        <div class="room"><div class="room-ico">🌱</div><div class="room-name">Absolute beginners</div><div class="room-cnt">142 members</div></div>
+        <div class="room"><div class="room-ico">📚</div><div class="room-name">Student hustle</div><div class="room-cnt">98 members</div></div>
+        <div class="room"><div class="room-ico">👩‍🏫</div><div class="room-name">Faculty & staff</div><div class="room-cnt">54 members</div></div>
+        <div class="room"><div class="room-ico">😮‍💨</div><div class="room-name">Stress & anxiety</div><div class="room-cnt">77 members</div></div>
+      </div>
+    </div>
+    <div class="sec-label">Recent posts</div>
+    <div class="post">
+      <div class="post-top">
+        <div class="pav g">🌱</div>
+        <div><div class="post-name">Anonymous · Beginners Room</div><div class="post-when">Today · Day 1</div></div>
+      </div>
+      <div class="post-text">Did the 5-minute morning stretch. My body felt stiff and honestly embarrassing but I did it. First time I've done anything fitness-related in two years. Thank you for making this feel safe 💙</div>
+      <div class="post-acts">
+        <span class="pact" onclick="like(this)">❤ <span>24</span></span>
+        <span class="pact">💬 8 replies</span>
+        <span class="pact">👏 Cheer</span>
+      </div>
+    </div>
+    <div class="post">
+      <div class="post-top">
+        <div class="pav b" style="font-size:11px">FAC</div>
+        <div><div class="post-name">Faculty member · NCU</div><div class="post-when">Yesterday · Day 14</div></div>
+        <span class="post-badge">🌿 14 days</span>
+      </div>
+      <div class="post-text">I was genuinely hesitant to join an app made for students. But nobody has made me feel out of place here. Fourteen days of desk exercises. I've shared it with my whole department now.</div>
+      <div class="post-acts">
+        <span class="pact" onclick="like(this)">❤ <span>47</span></span>
+        <span class="pact">💬 15 replies</span>
+        <span class="pact">👏 Cheer</span>
+      </div>
+    </div>
+    <div class="post">
+      <div class="post-top">
+        <div class="pav o">🌱</div>
+        <div><div class="post-name">Anonymous · 2nd year CSE</div><div class="post-when">2 days ago · Day 1</div></div>
+      </div>
+      <div class="post-text">I always felt too embarrassed to go to the gym — I don't know what to do when I'm there. This app removes that. Just did my first workout. It was 5 minutes. But it counts. Right? 😅</div>
+      <div class="post-acts">
+        <span class="pact" onclick="like(this)">❤ <span>61</span></span>
+        <span class="pact">💬 22 replies</span>
+        <span class="pact">👏 Cheer</span>
+      </div>
+    </div>
+  </div>
+  <div class="bnav">
+    <button class="nb" id="nb3-home" onclick="goTo('s-home');setNav('home')"><span class="nb-ico">🏠</span><span class="nb-lbl">Home</span></button>
+    <button class="nb" id="nb3-workout" onclick="goTo('s-workout');setNav('workout')"><span class="nb-ico">🏋️</span><span class="nb-lbl">Workouts</span></button>
+    <button class="nb active" id="nb3-community"><span class="nb-ico">👥</span><span class="nb-lbl">Community</span></button>
+    <button class="nb" id="nb3-progress" onclick="goTo('s-progress');setNav('progress')"><span class="nb-ico">📈</span><span class="nb-lbl">Progress</span></button>
+  </div>
+</div>
+
+<!-- ═══ PROGRESS ═══ -->
+<div class="screen" id="s-progress">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title">Your progress</div>
+      <div class="topbar-sub">Every day you show up counts</div>
+    </div>
+  </div>
+  <div class="scroll">
+    <div class="week-wrap">
+      <div class="sec-label" style="margin-bottom:0">This week</div>
+      <div style="font-size:12px;color:var(--ink3);margin-top:2px">Start your first workout to fill in your week!</div>
+      <div class="week-grid">
+        <div class="dd miss"><span>M</span><span class="dl">—</span></div>
+        <div class="dd miss"><span>T</span><span class="dl">—</span></div>
+        <div class="dd miss"><span>W</span><span class="dl">—</span></div>
+        <div class="dd miss"><span>T</span><span class="dl">—</span></div>
+        <div class="dd miss"><span>F</span><span class="dl">—</span></div>
+        <div class="dd miss"><span>S</span><span class="dl">—</span></div>
+        <div class="dd today"><span>S</span><span class="dl">today</span></div>
+      </div>
+    </div>
+    <div class="stat-row">
+      <div class="sc"><div class="sc-val" style="color:var(--leaf)">0</div><div class="sc-lbl">Day streak</div></div>
+      <div class="sc"><div class="sc-val" style="color:var(--sky)">0</div><div class="sc-lbl">Workouts done</div></div>
+      <div class="sc"><div class="sc-val" style="color:var(--rose)">0</div><div class="sc-lbl">Minutes active</div></div>
+      <div class="sc"><div class="sc-val" style="color:var(--sun)">0</div><div class="sc-lbl">Points earned</div></div>
+    </div>
+    <div class="pb-wrap">
+      <div class="sec-label" style="margin-bottom:8px">First milestone — Beginner badge</div>
+      <div class="pb-top"><span>Workouts completed</span><span>0 / 5</span></div>
+      <div class="pb"><div class="pb-fill" style="width:0%"></div></div>
+      <div class="pb-note">Complete 5 workouts to earn your first badge 🏅</div>
+    </div>
+    <div>
+      <div class="sec-label" style="margin-bottom:10px">Badges to earn</div>
+      <div class="badge-shelf">
+        <div class="ebadge locked"><div class="bi">🌱</div><div class="bn">First step</div></div>
+        <div class="ebadge locked"><div class="bi">🔥</div><div class="bn">7-day streak</div></div>
+        <div class="ebadge locked"><div class="bi">☀️</div><div class="bn">Morning mover</div></div>
+        <div class="ebadge locked"><div class="bi">🏅</div><div class="bn">5 workouts</div></div>
+        <div class="ebadge locked"><div class="bi">🚀</div><div class="bn">30-day hero</div></div>
+      </div>
+    </div>
+    <div class="insight">
+      💡 <strong>Your first workout is the hardest one.</strong> Most FitStart members who complete just 3 workouts in their first week go on to build a lasting habit. Start small — even 5 minutes counts.
+    </div>
+  </div>
+  <div class="bnav">
+    <button class="nb" id="nb4-home" onclick="goTo('s-home');setNav('home')"><span class="nb-ico">🏠</span><span class="nb-lbl">Home</span></button>
+    <button class="nb" id="nb4-workout" onclick="goTo('s-workout');setNav('workout')"><span class="nb-ico">🏋️</span><span class="nb-lbl">Workouts</span></button>
+    <button class="nb" id="nb4-community" onclick="goTo('s-community');setNav('community')"><span class="nb-ico">👥</span><span class="nb-lbl">Community</span></button>
+    <button class="nb active" id="nb4-progress"><span class="nb-ico">📈</span><span class="nb-lbl">Progress</span></button>
+  </div>
+</div>
+
+</div>
+
+<script>
+function goTo(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById(id).querySelector('.scroll')&&(document.getElementById(id).querySelector('.scroll').scrollTop=0);
+}
+function setNav(tab){
+  ['home','workout','community','progress'].forEach(t=>{
+    [1,2,3,4].forEach(n=>{
+      var el=document.getElementById('nb'+n+'-'+t);
+      if(el)el.classList.remove('active');
+    });
+    var e=document.getElementById('nb-'+t);
+    if(e)e.classList.remove('active');
+  });
+  [1,2,3,4].forEach(n=>{
+    var el=document.getElementById('nb'+n+'-'+tab);
+    if(el)el.classList.add('active');
+  });
+  var e=document.getElementById('nb-'+tab);
+  if(e)e.classList.add('active');
+}
+function toggle(card){
+  var wasOpen=card.classList.contains('open');
+  document.querySelectorAll('.ex-card.open').forEach(c=>c.classList.remove('open'));
+  if(!wasOpen)card.classList.add('open');
+}
+function selectLevel(level){
+  var map={Beginner:'lt-b',Intermediate:'lt-i',Active:'lt-a'};
+  document.querySelectorAll('.ltab').forEach(t=>t.classList.remove('sel'));
+  document.getElementById(map[level]).classList.add('sel');
+  document.querySelectorAll('.ex-group').forEach(g=>{
+    g.style.display=g.dataset.level===level?'flex':'none';
+  });
+  document.querySelectorAll('.ex-card').forEach(c=>c.classList.remove('open'));
+}
+function pickMood(btn,msg){
+  document.querySelectorAll('.mb').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  document.getElementById('mood-msg').textContent=msg;
+}
+function like(el){
+  var span=el.querySelector('span');
+  var n=parseInt(span.textContent);
+  span.textContent=n+1;
+  el.style.color='var(--rose)';
+}
+</script>
